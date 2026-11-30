@@ -1,0 +1,24 @@
+{
+  "name": "obsidian-linear",
+  "version": "1.0.0",
+  "description": "Obsidian plugin for Linear integration - auto-converts Linear ticket identifiers to inline badges",
+  "main": "build/main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "node esbuild.config.mjs production"
+  },
+  "keywords": [
+    "obsidian",
+    "linear",
+    "plugin"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "builtin-modules": "^3.3.0",
+    "esbuild": "^0.20.0",
+    "obsidian": "^1.5.7",
+    "typescript": "^5.3.3"
+  }
+}

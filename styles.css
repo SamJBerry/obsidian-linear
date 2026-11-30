@@ -1,0 +1,118 @@
+/* Linear Issue Badge Base Styles */
+.linear-issue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: var(--font-smaller);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-left-width: 3px;
+  cursor: pointer;
+  text-decoration: none;
+  vertical-align: baseline;
+  line-height: 1.4;
+  transition: background-color 0.15s ease;
+}
+
+.linear-issue-badge:hover {
+  background: var(--background-modifier-hover);
+  text-decoration: none;
+}
+
+/* Issue Key */
+.linear-issue-key {
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+/* Issue Title */
+.linear-issue-title {
+  color: var(--text-muted);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* State Colour
+   `--linear-state-color` is the workspace's colour for the issue's state, set
+   per badge from the API (see createIssueBadge). Only loaded badges have a
+   data-state, so loading and error badges keep their own colours. */
+.linear-issue-badge[data-state] {
+  border-left-color: var(--linear-state-color, var(--text-faint));
+}
+
+/* Status Pill: coloured dot and tint, neutral label (as in Linear) */
+.linear-issue-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: var(--font-smallest);
+  font-weight: 500;
+  color: var(--text-normal);
+  background: color-mix(in srgb, var(--linear-state-color, var(--text-faint)) 15%, transparent);
+}
+
+.linear-issue-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--linear-state-color, var(--text-faint));
+}
+
+/* Loading State */
+.linear-issue-badge.loading {
+  border-left-color: var(--text-faint);
+  opacity: 0.7;
+}
+
+.linear-issue-badge.loading .linear-issue-key {
+  color: var(--text-muted);
+}
+
+/* Error State */
+.linear-issue-badge.error {
+  border-left-color: var(--color-red, #f87171);
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.linear-issue-badge.error .linear-issue-key {
+  color: var(--color-red, #ef4444);
+}
+
+.linear-issue-error-msg {
+  color: var(--color-red, #ef4444);
+  font-size: var(--font-smallest);
+}
+
+/* External Link Icon
+   Artwork comes from Obsidian's built-in .external-link rule; this only gives
+   the empty span (a flex item) a height so the background icon is visible. */
+.linear-issue-badge .linear-issue-link-icon {
+  align-self: stretch;
+}
+
+/* Compact Mode */
+.linear-issue-badge.compact .linear-issue-title {
+  display: none;
+}
+
+/* Tooltip */
+.linear-issue-tooltip {
+  max-width: 300px;
+}
+
+.linear-issue-tooltip-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.linear-issue-tooltip-meta {
+  font-size: var(--font-smallest);
+  color: var(--text-muted);
+}

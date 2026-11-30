@@ -1,0 +1,10 @@
+{
+  "id": "obsidian-linear",
+  "name": "Linear Integration",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Auto-converts Linear ticket identifiers (e.g., LINEAR:ENG-123) to inline badges showing issue title and status.",
+  "author": "",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

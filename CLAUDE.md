@@ -24,6 +24,10 @@ This is an Obsidian plugin that renders Linear issue identifiers as inline badge
 | `src/rendering/inlineIssueViewPlugin.ts` | Live Preview (CM6 ViewPlugin) |
 | `src/rendering/issueWidget.ts` | CM6 WidgetType for inline replacement |
 | `src/sync/issuePoller.ts` | Background refresh of badges in visible notes |
+| `version-bump.mjs` | Run by `npm version`; copies the version into `manifest.json` and `versions.json` |
+| `versions.json` | Plugin version → minimum Obsidian version |
+| `.github/workflows/ci.yml` | Builds every push to `main` and every PR; uploads `build/` as an artifact |
+| `.github/workflows/release.yml` | On a version tag, builds and creates a draft GitHub release |
 
 ## Linear API
 
@@ -63,9 +67,15 @@ Base pattern: `[A-Z][A-Z0-9_]*-\d+`
 
 ```bash
 npm install
-npm run build    # Production build
-npm run dev      # Watch mode
+npm run build    # Typecheck (tsc --noEmit), then production build
+npm run dev      # Watch mode (esbuild only, no typecheck)
 ```
+
+`npm run build` fails on type errors, and CI runs it, so keep `tsc` clean. Internal Obsidian APIs that are missing from the typings (e.g. `WorkspaceLeaf.rebuildView`) are declared by module augmentation in `src/main.ts`.
+
+### Releasing
+
+Run `npm version patch|minor|major`, then `git push --follow-tags`. `.npmrc` makes the tag the bare version (`1.0.1`, no `v`), and Obsidian requires it to equal `manifest.json`'s version. The release workflow fails if the tag and versions don't match. Otherwise it attaches `build/main.js`, `manifest.json` and `styles.css` to a **draft** release for review.
 
 Output goes to `build/`: the bundled `main.js`, `styles.css` (an esbuild entry point, so watch mode picks up edits) and a copy of `manifest.json`. `build/` is a complete plugin folder; copy or symlink it into `.obsidian/plugins/obsidian-linear/` to install. Edit the root `styles.css` and `manifest.json`, never the copies in `build/`.
 

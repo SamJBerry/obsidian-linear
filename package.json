@@ -1,6 +1,6 @@
 {
   "name": "obsidian-linear",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "description": "Obsidian plugin for Linear integration - auto-converts Linear ticket identifiers to inline badges",
   "main": "build/main.js",
   "scripts": {

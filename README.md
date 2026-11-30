@@ -116,17 +116,24 @@ npm install
 # Build for development (watch mode)
 npm run dev
 
-# Build for production
+# Typecheck and build for production
 npm run build
 ```
 
-Both write to `build/`, which is a complete plugin folder. To test in a vault, symlink it in place of the plugin folder:
+Both write to `build/`, which is a complete plugin folder. CI builds every push to `main` and every pull request, and attaches the `build/` folder to the run as a downloadable artifact. To test in a vault, symlink it in place of the plugin folder:
 
 ```bash
 ln -s "$PWD/build" /path/to/vault/.obsidian/plugins/obsidian-linear
 ```
 
 Obsidian saves the plugin's settings (including your API key) as `data.json` in that folder, so with the symlink they live in `build/data.json`. Builds leave it alone, but deleting `build/` removes it.
+
+### Releasing
+
+1. If the release needs a newer Obsidian, raise `minAppVersion` in `manifest.json` and commit it.
+2. Run `npm version patch` (or `minor` / `major`). This updates `package.json`, `manifest.json` and `versions.json`, commits them, and tags the bare version, e.g. `1.0.1`. Obsidian requires the tag to match the manifest version exactly, with no `v` prefix.
+3. Run `git push --follow-tags`.
+4. The release workflow builds the plugin and creates a draft GitHub release with `main.js`, `manifest.json` and `styles.css` attached. Review the generated notes, then publish it.
 
 ## License
 

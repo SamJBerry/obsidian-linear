@@ -7,6 +7,14 @@ import { InlineIssueRenderer } from './rendering/inlineIssueRenderer';
 import { createInlineIssueViewPlugin } from './rendering/inlineIssueViewPlugin';
 import { IssuePoller } from './sync/issuePoller';
 
+// rebuildView() is an undocumented internal Obsidian API, so it's missing from
+// the public typings. It re-renders the leaf's view from scratch.
+declare module 'obsidian' {
+  interface WorkspaceLeaf {
+    rebuildView(): void;
+  }
+}
+
 // How often the poller checks whether a poll is due. The poll interval itself
 // comes from settings.
 const POLL_TICK_MS = 15_000;

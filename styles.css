@@ -25,6 +25,7 @@
 .linear-issue-key {
   font-weight: 600;
   color: var(--text-normal);
+  white-space: nowrap;
 }
 
 /* Issue Title */
